@@ -190,10 +190,8 @@ if(particlesEnabled&&canvas&&ctx){
 /* --- Original interaction module boundary --- */
 
 
-/* Always start at the hero on a fresh load/refresh; in-page links still work normally. */
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-window.addEventListener('pageshow', () => window.scrollTo({top:0,left:0,behavior:'auto'}));
+/* Keep browser scroll restoration and section deep-links intact. */
+if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
 
 // Visitor analytics: optional name + anonymous visit/device statistics. Full IP addresses are never read or stored.
 (()=>{
