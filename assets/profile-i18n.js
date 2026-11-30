@@ -73,7 +73,7 @@ ku:{
     const original=baseText.get(node), trimmed=normalize(original), table=keysByLang[l];
     const translated=table.get(trimmed)||original;
     const leading=original.match(/^\s*/)?.[0]||'', trailing=original.match(/\s*$/)?.[0]||'';
-    node.nodeValue=leading+translated+trailing;
+    const nextValue=leading+translated+trailing;if(node.nodeValue!==nextValue)node.nodeValue=nextValue;
   }
   function translateAttributes(el,l){
     if(isInSwitcher(el))return;
