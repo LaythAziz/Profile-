@@ -110,9 +110,5 @@ ku:{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;currentButton.setAttribute('aria-expanded','false')}});
   let initial='ar';try{initial=localStorage.getItem('profile-language')||'ar'}catch(e){}
   apply(initial);
-  const observer=new MutationObserver(records=>records.forEach(record=>{
-    if(record.type==='childList')record.addedNodes.forEach(n=>scan(n,root.lang||'ar'));
-    if(record.type==='characterData')translateTextNode(record.target,root.lang||'ar');
-  }));
-  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+  // MutationObserver removed: translations are applied only on initial load and explicit language selection.
 })();
