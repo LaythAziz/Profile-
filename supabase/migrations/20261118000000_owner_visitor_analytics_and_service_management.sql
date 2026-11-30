@@ -12,16 +12,16 @@ create index if not exists analytics_events_created_type_idx on public.analytics
 
 drop policy if exists "Admins can manage analytics" on public.analytics_events;
 create policy "Only active owner can manage analytics" on public.analytics_events for all to authenticated
-using (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role='owner'))
-with check (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role='owner'));
+using (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role = 'owner'))
+with check (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role = 'owner'));
 
 drop policy if exists "Admins can insert services" on public.services;
 drop policy if exists "Admins can update services" on public.services;
 drop policy if exists "Admins can delete services" on public.services;
 create policy "Only active owner can insert services" on public.services for insert to authenticated
-with check (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role='owner'));
+with check (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role = 'owner'));
 create policy "Only active owner can update services" on public.services for update to authenticated
-using (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role='owner'))
-with check (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role='owner'));
+using (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role = 'owner'))
+with check (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role = 'owner'));
 create policy "Only active owner can delete services" on public.services for delete to authenticated
-using (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role='owner'));
+using (exists (select 1 from public.admin_users au where au.user_id=(select auth.uid()) and au.is_active=true and au.role = 'owner'));
