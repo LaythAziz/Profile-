@@ -47,6 +47,13 @@ ku:{
   });
 
   const pageTitleOriginal=document.title; const metaDescription=document.querySelector('meta[name="description"]'); const pageDescriptionOriginal=metaDescription?.getAttribute('content')||'';
+
+  Object.assign(tr.ar,{'Notes':'ملاحظات','Telegram':'تيليجرام','iOS Development':'تطوير iOS','Reverse Engineering':'الهندسة العكسية','AI & Machine Learning':'الذكاء الاصطناعي وتعلّم الآلة','SwiftUI':'SwiftUI','Python':'Python','JavaScript':'JavaScript','Web Development':'تطوير الويب','Objective-C':'Objective-C','Node.js':'Node.js','Environmental Engineering':'الهندسة البيئية'});
+  Object.assign(tr.fr,{'iOS Development':'Développement iOS','Reverse Engineering':'Rétro-ingénierie','AI & Machine Learning':'IA et apprentissage automatique','SwiftUI':'SwiftUI','Python':'Python','JavaScript':'JavaScript','Web Development':'Développement web','Objective-C':'Objective-C','Node.js':'Node.js','Environmental Engineering':'Génie environnemental'});
+  Object.assign(tr.ru,{'iOS Development':'Разработка iOS','Reverse Engineering':'Реверс-инжиниринг','AI & Machine Learning':'ИИ и машинное обучение','SwiftUI':'SwiftUI','Python':'Python','JavaScript':'JavaScript','Web Development':'Веб-разработка','Objective-C':'Objective-C','Node.js':'Node.js','Environmental Engineering':'Экологическая инженерия'});
+  Object.assign(tr.fa,{'iOS Development':'توسعه iOS','Reverse Engineering':'مهندسی معکوس','AI & Machine Learning':'هوش مصنوعی و یادگیری ماشین','SwiftUI':'SwiftUI','Python':'Python','JavaScript':'JavaScript','Web Development':'توسعه وب','Objective-C':'Objective-C','Node.js':'Node.js','Environmental Engineering':'مهندسی محیط زیست'});
+  Object.assign(tr.ku,{'iOS Development':'گەشەپێدانی iOS','Reverse Engineering':'Reverse Engineering','AI & Machine Learning':'AI و فێربوونی ماشێن','SwiftUI':'SwiftUI','Python':'Python','JavaScript':'JavaScript','Web Development':'گەشەپێدانی وێب','Objective-C':'Objective-C','Node.js':'Node.js','Environmental Engineering':'ئەندازیاری ژینگە'});
+
   const keysByLang=Object.fromEntries(Object.entries(tr).map(([l,m])=>[l,new Map(Object.entries(m))]));
   const baseText=new WeakMap(), baseAttr=new WeakMap();
   const attrNames=['title','aria-label','alt','placeholder'];
