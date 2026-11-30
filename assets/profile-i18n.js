@@ -54,6 +54,14 @@ ku:{
   Object.assign(tr.fa,{'iOS Development':'توسعه iOS','Reverse Engineering':'مهندسی معکوس','AI & Machine Learning':'هوش مصنوعی و یادگیری ماشین','SwiftUI':'SwiftUI','Python':'Python','JavaScript':'JavaScript','Web Development':'توسعه وب','Objective-C':'Objective-C','Node.js':'Node.js','Environmental Engineering':'مهندسی محیط زیست'});
   Object.assign(tr.ku,{'iOS Development':'گەشەپێدانی iOS','Reverse Engineering':'Reverse Engineering','AI & Machine Learning':'AI و فێربوونی ماشێن','SwiftUI':'SwiftUI','Python':'Python','JavaScript':'JavaScript','Web Development':'گەشەپێدانی وێب','Objective-C':'Objective-C','Node.js':'Node.js','Environmental Engineering':'ئەندازیاری ژینگە'});
 
+
+  Object.assign(tr.ar,{'ليث عزيز الموسوي — مهندس بيئي، AI Engineer ومطور برمجيات.':'ليث عزيز الموسوي — مهندس بيئي، مهندس ذكاء اصطناعي ومطور برمجيات.'});
+  Object.assign(tr.en,{'ليث عزيز الموسوي — مهندس بيئي، AI Engineer ومطور برمجيات.':'Layth Aziz Al-Mousawi — Environmental Engineer, AI Engineer, and Software Developer.'});
+  Object.assign(tr.fr,{'ليث عزيز الموسوي — مهندس بيئي، AI Engineer ومطور برمجيات.':'Layth Aziz Al-Mousawi — Ingénieur environnemental, ingénieur IA et développeur logiciel.'});
+  Object.assign(tr.ru,{'ليث عزيز الموسوي — مهندس بيئي، AI Engineer ومطور برمجيات.':'Лайс Азиз Аль-Мусави — инженер-эколог, инженер ИИ и разработчик ПО.'});
+  Object.assign(tr.fa,{'ليث عزيز الموسوي — مهندس بيئي، AI Engineer ومطور برمجيات.':'لیث عزیز الموسوی — مهندس محیط زیست، مهندس هوش مصنوعی و توسعه‌دهنده نرم‌افزار.'});
+  Object.assign(tr.ku,{'ليث عزيز الموسوي — مهندس بيئي، AI Engineer ومطور برمجيات.':'لەیث عەزیز موسەوی — ئەندازیاری ژینگە، AI و گەشەپێدەر.'});
+
   const keysByLang=Object.fromEntries(Object.entries(tr).map(([l,m])=>[l,new Map(Object.entries(m))]));
   const baseText=new WeakMap(), baseAttr=new WeakMap();
   const attrNames=['title','aria-label','alt','placeholder'];
