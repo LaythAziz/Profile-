@@ -47,7 +47,7 @@ ku:{
   });
 
   const pageTitleOriginal=document.title; const metaDescription=document.querySelector('meta[name="description"]'); const pageDescriptionOriginal=metaDescription?.getAttribute('content')||'';
-  const keysByLang=Object.from(Object.entries(tr).map(([l,m])=>[l,new Map(Object.entries(m))]));
+  const keysByLang=Object.fromEntries(Object.entries(tr).map(([l,m])=>[l,new Map(Object.entries(m))]));
   const baseText=new WeakMap(), baseAttr=new WeakMap();
   const attrNames=['title','aria-label','alt','placeholder'];
   const normalize=s=>s.replace(/\s+/g,' ').trim();
@@ -85,8 +85,8 @@ ku:{
     currentButton.setAttribute('aria-expanded','false');
     menu.hidden=true;
     try{localStorage.setItem('profile-language',l)}catch(e){}
-    document.title=table.get(normalize(pageTitleOriginal))||pageTitleOriginal;
-    if(metaDescription){const description=table.get(normalize(pageDescriptionOriginal));if(description)metaDescription.setAttribute('content',description);else if(l==='ar')metaDescription.setAttribute('content',pageDescriptionOriginal);}
+    document.title=keysByLang[l].get(normalize(pageTitleOriginal))||pageTitleOriginal;
+    if(metaDescription){const description=keysByLang[l].get(normalize(pageDescriptionOriginal));if(description)metaDescription.setAttribute('content',description);else if(l==='ar')metaDescription.setAttribute('content',pageDescriptionOriginal);}
     document.dispatchEvent(new CustomEvent('profile:languagechange',{detail:{language:l,direction:item.dir}}));
   }
   currentButton.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden;currentButton.setAttribute('aria-expanded',String(!menu.hidden));});
