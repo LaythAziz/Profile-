@@ -62,3 +62,6 @@
 
 /* Remove decorative over-title labels throughout the Profile site */
 .eyebrow,.p20-eyebrow,.p20-index,.project-type,.service-tag,.p20-case summary span{display:none!important}
+
+/* Remove decorative English micro-labels and slash-style section captions globally */
+.eyebrow,.p20-eyebrow,.p20-index,.project-type,.service-tag,.p20-case summary span,.cloud-tags,.baghdad-label{display:none!important}
