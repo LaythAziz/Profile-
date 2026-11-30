@@ -59,3 +59,6 @@
 @media(max-width:850px){.p20-journey{grid-template-columns:repeat(2,minmax(0,1fr))}.p20-current{grid-template-columns:1fr}.p20-lab{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.p20-journey,.p20-lab,.p20-notes,.p20-case-studies{grid-template-columns:1fr}.p20-card,.p20-note{padding:19px}.p20-current h3{font-size:25px}.topbar .nav{overflow-x:auto;scrollbar-width:none}.topbar .nav::-webkit-scrollbar{display:none}.navlinks{flex-shrink:0}.navlinks a{padding:9px 10px;font-size:11px}.p20-project-row{align-items:flex-start;flex-direction:column;gap:5px}}
 @media(prefers-reduced-motion:reduce){.p20-reveal{opacity:1;transform:none;transition:none}.surface,.project,.p20-card{transition:none}}
+
+/* Remove decorative over-title labels throughout the Profile site */
+.eyebrow,.p20-eyebrow,.p20-index,.project-type,.service-tag,.p20-case summary span{display:none!important}
