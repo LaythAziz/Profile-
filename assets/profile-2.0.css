@@ -65,3 +65,9 @@
 
 /* Remove decorative English micro-labels and slash-style section captions globally */
 .eyebrow,.p20-eyebrow,.p20-index,.project-type,.service-tag,.p20-case summary span,.cloud-tags,.baghdad-label{display:none!important}
+
+/* Language selector styling */
+.language-switch{display:inline-flex;align-items:center;gap:5px;padding:0 8px;border:1px solid rgba(81,245,220,.22);border-radius:12px;background:rgba(255,255,255,.04);color:#d7e6e0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.language-switch select{max-width:118px;padding:8px 3px;background:transparent;border:0;color:inherit;font:inherit;font-size:11px;font-weight:500;cursor:pointer;outline:none}.language-switch select option{background:#0c1518;color:#eaf4f0}.language-icon{font-size:13px;color:var(--cyan)}
+.google-translate-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important}.goog-te-banner-frame,.skiptranslate{display:none!important}body{top:0!important}
+@media(max-width:650px){.language-switch{padding:0 5px}.language-switch select{max-width:85px;font-size:9px}.language-icon{display:none}}
