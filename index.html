@@ -8,7 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="/assets/layth.jpg" fetchpriority="high"><link rel="stylesheet" href="/assets/profile.css?v=privacy-20261118"><link rel="stylesheet" href="/assets/profile-2.0.css?v=20261130-responsive-nav"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"ليث عزيز الموسوي","alternateName":"Layth Aziz Al-Mousawi","url":"https://laythaziz.vercel.app/","image":"https://laythaziz.vercel.app/assets/layth.jpg","jobTitle":["Environmental Engineer","AI Engineer","Software Developer"],"sameAs":["https://www.instagram.com/2i21u","https://www.tiktok.com/@i713l","https://youtube.com/@lynz317","https://www.facebook.com/share/19qB1j43an/?mibextid=wwXIfr","https://t.me/l713i","https://tellonym.me/713i"]}</script>
 
-</head>
+<style id="work-list-redesign">
+#work .work-list{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+#work .work-item{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 26px;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:18px;background:rgba(255,255,255,.035);transition:border-color .25s ease,background .25s ease,transform .25s ease}
+#work .work-item:hover{border-color:rgba(197,255,72,.42);background:rgba(255,255,255,.055);transform:translateY(-2px)}
+#work .work-item-main{min-width:0;flex:1}
+#work .work-item h3{margin:0 0 9px;font-size:clamp(18px,2vw,22px);font-weight:750;color:var(--text,#fff)}
+#work .work-purpose{margin:0;max-width:850px;color:var(--muted,#b8bec7);font-size:14px;line-height:1.9}
+#work .work-status{margin:9px 0 0;color:#d6c88a;font-size:12px;line-height:1.8}
+#work .work-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid rgba(197,255,72,.42);border-radius:12px;color:var(--lime,#c5ff48);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s ease,color .2s ease}
+#work .work-link:hover{background:var(--lime,#c5ff48);color:#111}
+#work .work-link span{font-size:17px;line-height:1}
+@media(max-width:640px){#work .work-item{align-items:flex-start;flex-direction:column;gap:15px;padding:19px 17px}#work .work-link{align-self:flex-start}#work .work-purpose{font-size:13px}}
+</style></head>
 <body><a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
 <div class="progress" id="progress"></div>
 <header class="topbar"><div class="wrap"><nav class="nav" aria-label="التنقل الرئيسي"><div class="navlinks"><a href="#home">الرئيسية</a><a href="#about">من أنا</a><a href="#journey">رحلتي</a><a href="#skills">مهاراتي</a><a href="#work">أعمالي</a><a href="#lab">مختبر</a><a href="#notes">Notes</a><a href="#telegram-proxy-manager">تيليجرام</a><a href="#contact">تواصل</a></div><a class="nav-cta" href="#contact"><span class="status-led" aria-hidden="true"></span>متاح للعمل</a><div class="language-switch" id="language-switcher"><button type="button" class="language-current" id="language-current" aria-expanded="false" aria-haspopup="listbox"><span class="language-flag" id="current-flag">🇮🇶</span><span id="current-language-name">العربية</span><span class="language-chevron">⌄</span></button><div class="language-menu" id="language-menu" role="listbox" aria-label="اختر اللغة" hidden><button data-lang="ar" role="option"><span class="language-flag">🇮🇶</span><span>العربية</span></button><button data-lang="en" role="option"><span class="language-flag">🇺🇸</span><span>English</span></button><button data-lang="ku" role="option"><span class="language-flag kurd-flag"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e31b23"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#159447"/><circle cx="15" cy="10" r="3.4" fill="#ffdf00"/></svg></span><span>کوردی</span></button><button data-lang="fr" role="option"><span class="language-flag">🇫🇷</span><span>Français</span></button><button data-lang="ru" role="option"><span class="language-flag">🇷🇺</span><span>Русский</span></button><button data-lang="fa" role="option"><span class="language-flag">🇮🇷</span><span>فارسی</span></button></div></div></nav></div></header>
@@ -71,44 +83,62 @@
 <button class="skill" type="button" aria-pressed="false"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/leaflet/51F5DC" alt=""><span>Environmental Engineering</span></button>
 </div></div></section>
 <section class="content-section" id="work">
-<div class="wrap">
-  <div class="section-head reveal">
-    <div><h2>أعمالي<span style="color:var(--lime)">.</span></h2></div>
-    <p>ستة مشاريع أعمل على تطويرها حالياً. افتح أي مشروع مباشرة من رابطه.</p>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><h2>أعمالي<span style="color:var(--lime)">.</span></h2></div>
+      <p>مشاريع وخدمات أعمل على بنائها وتطويرها. تعرّف على فكرة كل مشروع وانتقل إلى موقعه مباشرة.</p>
+    </div>
+    <div class="work-list">
+      <article class="work-item reveal">
+        <div class="work-item-main">
+          <h3>Layth Aziz Proxy</h3>
+          <p class="work-purpose">دليل لإدارة واستكشاف بروكسيات Telegram وفحص الاتصال بالخوادم، بهدف تسهيل الوصول إلى خيارات اتصال مناسبة.</p>
+          <p class="work-status">تنويه: ما تزال هذه الخدمة قيد التطوير، ولا تعني أنها خدمة نهائية أو مشروع مكتمل.</p>
+        </div>
+        <a class="work-link" href="https://laythazizproxyz.vercel.app/" target="_blank" rel="noopener noreferrer">زيارة الموقع <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="work-item reveal">
+        <div class="work-item-main">
+          <h3>سوق العراقي</h3>
+          <p class="work-purpose">منصة تهدف إلى جمع المنتجات التقنية ومقارنة أسعارها وعروض المتاجر المحلية لمساعدة المستخدم على اتخاذ قرار شراء أوضح.</p>
+          <p class="work-status">تنويه: ما تزال هذه الخدمة قيد التطوير، ولا تعني أنها خدمة نهائية أو مشروع مكتمل.</p>
+        </div>
+        <a class="work-link" href="https://newsoqiraqi.vercel.app/" target="_blank" rel="noopener noreferrer">زيارة الموقع <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="work-item reveal">
+        <div class="work-item-main">
+          <h3>الأرخص</h3>
+          <p class="work-purpose">خدمة لمقارنة أسعار قطع الكمبيوتر والتجميعات والمنتجات التقنية في العراق، لتسهيل العثور على الخيارات المناسبة.</p>
+          <p class="work-status">تنويه: ما تزال هذه الخدمة قيد التطوير، ولا تعني أنها خدمة نهائية أو مشروع مكتمل.</p>
+        </div>
+        <a class="work-link" href="https://cybercorecom.vercel.app/" target="_blank" rel="noopener noreferrer">زيارة الموقع <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="work-item reveal">
+        <div class="work-item-main">
+          <h3>أكاديمية Vibe Coding</h3>
+          <p class="work-purpose">منصة عربية تهدف إلى تعليم بناء المواقع والتطبيقات من خلال الدروس والاختبارات والتطبيق العملي.</p>
+          <p class="work-status">تنويه: ما تزال هذه الخدمة قيد التطوير، ولا تعني أنها خدمة نهائية أو مشروع مكتمل.</p>
+        </div>
+        <a class="work-link" href="https://vibecodeing-five.vercel.app/" target="_blank" rel="noopener noreferrer">زيارة الموقع <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="work-item reveal">
+        <div class="work-item-main">
+          <h3>مؤسسة الميثاق</h3>
+          <p class="work-purpose">منصة مؤسسية تابعة لتيار الحكمة الوطني، للتعريف بالمؤسسة ورسالتها وأنشطتها ومبادراتها.</p>
+          <p class="work-status">تنويه: ما تزال هذه الخدمة قيد التطوير، ولا تعني أنها خدمة نهائية أو مشروع مكتمل.</p>
+        </div>
+        <a class="work-link" href="https://mithaq-black.vercel.app/" target="_blank" rel="noopener noreferrer">زيارة الموقع <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="work-item reveal">
+        <div class="work-item-main">
+          <h3>مدار تك</h3>
+          <p class="work-purpose">مشروع متجر إلكترونيات عراقي يهدف إلى عرض المنتجات التقنية وتنظيم تجربة التصفح والبحث عنها.</p>
+          <p class="work-status">تنويه: ما تزال هذه الخدمة قيد التطوير، ولا تعني أنها خدمة نهائية أو مشروع مكتمل.</p>
+        </div>
+        <a class="work-link" href="https://madar-electronics.vercel.app/" target="_blank" rel="noopener noreferrer">زيارة الموقع <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
   </div>
-  <div class="projects projects-showcase">
-    <article class="surface project project-showcase-card reveal">
-      <div class="project-showcase-head"><div class="project-symbol project-icon-proxy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.7 3.1 7.9 7.5 9.8 4.4-1.9 7.5-5.1 7.5-9.8V6L12 3Z"/><path d="M8.5 12h7M12 8.5v7"/></svg></div><span class="project-state"><i></i> أعمل عليه حالياً · قيد التطوير</span></div>
-      <div class="project-showcase-copy"><div class="project-type">NETWORK TOOLS · TELEGRAM</div><h3>Layth Aziz Proxy</h3><p>دليل ذكي لإدارة واستكشاف بروكسيات Telegram وفحص الاتصال بالخوادم.</p></div>
-      <div class="project-actions"><a class="project-action project-action-primary" href="https://laythazizproxyz.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>فتح المشروع</a></div>
-    </article>
-    <article class="surface project project-showcase-card reveal">
-      <div class="project-showcase-head"><div class="project-symbol project-icon-market" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11a2 2 0 0 0 2 1.6h9.2a2 2 0 0 0 1.9-1.5L22 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></div><span class="project-state"><i></i> أعمل عليه حالياً · قيد التطوير</span></div>
-      <div class="project-showcase-copy"><div class="project-type">IRAQI MARKETPLACE · PRICE COMPARISON</div><h3>سوق العراقي</h3><p>منصة عراقية لمقارنة أسعار المنتجات التقنية وعروض المتاجر المحلية.</p></div>
-      <div class="project-actions"><a class="project-action project-action-primary" href="https://newsoqiraqi.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>فتح المشروع</a></div>
-    </article>
-    <article class="surface project project-showcase-card reveal">
-      <div class="project-showcase-head"><div class="project-symbol project-icon-arkhas" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5h16v14H4Z"/><path d="M8 9h8M8 13h5M8 17h8"/></svg></div><span class="project-state"><i></i> أعمل عليه حالياً · قيد التطوير</span></div>
-      <div class="project-showcase-copy"><div class="project-type">IRAQI PC PRICE DISCOVERY</div><h3>الأرخص</h3><p>منصة لمقارنة أسعار قطع الكمبيوتر والتجميعات والمنتجات التقنية في العراق.</p></div>
-      <div class="project-actions"><a class="project-action project-action-primary" href="https://cybercorecom.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>فتح المشروع</a></div>
-    </article>
-    <article class="surface project project-showcase-card reveal">
-      <div class="project-showcase-head"><div class="project-symbol project-icon-academy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg></div><span class="project-state"><i></i> أعمل عليه حالياً · قيد التطوير</span></div>
-      <div class="project-showcase-copy"><div class="project-type">LEARNING PLATFORM · VIBE CODING</div><h3>أكاديمية Vibe Coding</h3><p>منصة عربية لتعلّم بناء المواقع والتطبيقات، مع دروس واختبارات ومشاريع تطبيقية.</p></div>
-      <div class="project-actions"><a class="project-action project-action-primary" href="https://vibecodeing-five.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>فتح المشروع</a></div>
-    </article>
-    <article class="surface project project-showcase-card reveal">
-      <div class="project-showcase-head"><div class="project-symbol project-icon-mithaq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V7l-8-4Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><span class="project-state"><i></i> أعمل عليه حالياً · قيد التطوير</span></div>
-      <div class="project-showcase-copy"><div class="project-type">INSTITUTIONAL PLATFORM</div><h3>مؤسسة الميثاق</h3><p>منصة مؤسسية تابعة لتيار الحكمة الوطني، للتعريف بالمؤسسة ورسالتها ومبادراتها.</p></div>
-      <div class="project-actions"><a class="project-action project-action-primary" href="https://mithaq-black.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>فتح المشروع</a></div>
-    </article>
-    <article class="surface project project-showcase-card reveal">
-      <div class="project-showcase-head"><div class="project-symbol project-icon-madar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v6.8M22 12h-6.8M12 22v-6.8M2 12h6.8"/></svg></div><span class="project-state"><i></i> أعمل عليه حالياً · قيد التطوير</span></div>
-      <div class="project-showcase-copy"><div class="project-type">IRAQI ELECTRONICS · E-COMMERCE</div><h3>مدار تك</h3><p>سوق إلكترونيات عراقي بواجهة عربية وتجربة تصفح منظمة للمنتجات التقنية.</p></div>
-      <div class="project-actions"><a class="project-action project-action-primary" href="https://madar-electronics.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>فتح المشروع</a></div>
-    </article>
-  </div>
-</div>
 </section>
 
 <section class="content-section p20-section" id="lab"><div class="wrap"><div class="section-head p20-reveal"><div><span class="p20-eyebrow">LAB / EXPERIMENTS</span><h2>مختبر التجارب<span style="color:var(--cyan)">.</span></h2></div><p>مساحة للأفكار والأدوات والنماذج الأولية — التجربة قبل المنتج النهائي.</p></div><div class="p20-grid p20-lab"><article class="p20-card p20-reveal"><span class="p20-index">EXPERIMENT / 01</span><h3>AI & Automation</h3><p>تجارب على النماذج الذكية، المساعدات، وتدفقات العمل المؤتمتة.</p></article><article class="p20-card p20-reveal"><span class="p20-index">EXPERIMENT / 02</span><h3>Interface & Motion</h3><p>اختبار التفاعلات، الحركات، glass materials، وتجارب واجهات responsive.</p></article><article class="p20-card p20-reveal"><span class="p20-index">EXPERIMENT / 03</span><h3>Systems & Reverse Engineering</h3><p>تحليل سلوك الأنظمة، فهم البروتوكولات، والتجارب البرمجية في بيئات آمنة.</p></article></div></div></section>
