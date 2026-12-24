@@ -176,3 +176,13 @@ test('admin service editor updates descriptions, toggles visibility, and permane
   assert.match(js, /data-save-service/);
   assert.match(js, /activeCount/);
 });
+
+test('project showcase uses the Arabic Al-Arkhas name and clear icon links instead of decorative arrows', () => {
+  const projectsStart = html.indexOf('<div class="projects">');
+  const projectsEnd = html.indexOf('</div></div></section>', projectsStart);
+  const projects = html.slice(projectsStart, projectsEnd);
+  assert.match(projects, /<h3>الأرخص<\/h3>/);
+  assert.doesNotMatch(projects, /CyberCore|↗/);
+  assert.match(projects, /class="project-link-icon"/);
+  assert.match(projects, /aria-label="فتح مستودع GitHub"/);
+});
