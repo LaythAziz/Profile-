@@ -148,8 +148,6 @@ if(particlesEnabled&&canvas&&ctx){
    const confirm=document.getElementById('orderConfirmation');
    if(confirm)confirm.textContent='تم تسجيل طلبك '+result.orderCode+' — '+result.service+' — '+Number(result.price).toLocaleString('en-US')+' د.ع. حوّل المبلغ ثم أرسل الإثبات.';
    const message=['طلب خدمة Instagram من موقع ليث','رقم الطلب: '+result.orderCode,'اسم المستخدم: @'+user,'الخدمة: '+result.service,'المبلغ: '+Number(result.price).toLocaleString('en-US')+' د.ع','سأرفق إثبات الدفع.'].join('\n');
-   const telegram=document.getElementById('orderTelegram');
-   if(telegram)telegram.href='https://t.me/share/url?url='+encodeURIComponent('https://laythaziz.vercel.app')+'&text='+encodeURIComponent(message);
    say('تم إنشاء الطلب بنجاح. احتفظ برقم الطلب.');
    form.querySelector('button[type="submit"]').hidden=false;
    form.querySelector('button[type="submit"]').textContent='تأكيد طلب آخر';
@@ -158,34 +156,6 @@ if(particlesEnabled&&canvas&&ctx){
  });
  loadCatalog();
 })();
-
-/* Non-blocking Telegram proxy refresh: keep the last good list visible. */
-(()=>{
- const list=document.getElementById('proxy-live-list'),status=document.getElementById('proxy-live-status'),button=document.getElementById('proxy-refresh-now'),chip=document.getElementById('proxy-state-chip'),chipLabel=document.getElementById('proxy-state-label'),progress=document.querySelector('.proxy-progress-track');
- if(!list||!status||!button)return;
- let loading=false,lastSuccess=0,lastAttempt=0;
- const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
- const setState=(state,label)=>{if(chip)chip.dataset.state=state;if(chipLabel)chipLabel.textContent=label;};
- const skeleton='<div class="proxy-skeleton"><span></span><i></i><b></b></div>'.repeat(3);
- function render(proxies){
-  const cards=proxies.map((proxy,index)=>{let url;try{url=new URL(String(proxy.href||''));}catch{return '';}if(url.protocol!=='https:'||url.hostname!=='t.me'||url.pathname!=='/proxy')return '';return '<article class="proxy-entry"><div><strong>'+escapeHtml(proxy.server||'Telegram MTProto')+'</strong><small>MTProto · Port '+escapeHtml(proxy.port||'—')+' · '+(index===0?'خادم مقترح':'متاح للإضافة')+'</small></div><a href="'+escapeHtml(url.href)+'" target="_blank" rel="noopener noreferrer">إضافة إلى Telegram</a></article>';}).join('');
-  if(!cards)throw new Error('No valid proxy links');list.innerHTML=cards;list.setAttribute('aria-busy','false');
- }
- async function refresh(){
-  if(loading)return;loading=true;lastAttempt=Date.now();button.disabled=true;button.classList.add('is-refreshing');button.setAttribute('aria-busy','true');if(progress)progress.classList.add('is-active');setState('loading','يتم التحديث');
-  status.textContent=list.querySelector('.proxy-entry')?'نتحقق من القائمة ونُبقي الخوادم الحالية ظاهرة…':'نجهّز قائمة الاتصال…';list.setAttribute('aria-busy','true');if(!list.children.length)list.innerHTML=skeleton;
-  try{
-   const response=await fetch('/api/telegram-proxies',{headers:{'Accept':'application/json'},cache:'no-store'});if(!response.ok)throw new Error('Proxy feed unavailable');const data=await response.json();if(!Array.isArray(data.proxies)||!data.proxies.length)throw new Error('Empty proxy feed');render(data.proxies);lastSuccess=Date.now();
-   const count=list.querySelectorAll('.proxy-entry').length,updated=data.updatedAt?new Date(data.updatedAt).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'}):'الآن';status.textContent='القائمة جاهزة · '+count+' خوادم · آخر تحديث '+updated;setState('ready','القائمة جاهزة');
-  }catch(error){
-   list.setAttribute('aria-busy','false');if(!list.querySelector('.proxy-entry'))list.innerHTML='<div class="proxy-empty"><span>تعذّر تحميل القائمة حالياً</span><small>اضغط تحديث القائمة للمحاولة مرة أخرى.</small></div>';status.textContent=list.querySelector('.proxy-entry')?'تعذّر التحديث الآن؛ ما زالت القائمة السابقة متاحة.':'تعذّر تحميل القائمة. حاول مجدداً بعد قليل.';setState('error','تعذّر التحديث');
-  }finally{loading=false;button.disabled=false;button.classList.remove('is-refreshing');button.removeAttribute('aria-busy');if(progress)progress.classList.remove('is-active');}
- }
- button.addEventListener('click',refresh);refresh();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-Math.max(lastSuccess,lastAttempt)>10*60*1000)refresh();});
- setInterval(()=>{if(!document.hidden)refresh();},10*60*1000);
-})();;;
-
 
 /* --- Original interaction module boundary --- */
 
