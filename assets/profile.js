@@ -165,7 +165,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 window.addEventListener('pageshow', () => window.scrollTo({top:0,left:0,behavior:'auto'}));
 
-// Anonymous visit/device analytics. No visitor name prompt or personal name is collected.
+// Anonymous visit/device analytics.
 (()=>{
  const SESSION_KEY='profileAnalyticsSession',endpoint='https://nbqvdvtaqvfwkcvmhled.supabase.co/functions/v1/track-profile-view';
  const getSession=()=>{try{let id=sessionStorage.getItem(SESSION_KEY);if(!id){id=crypto.randomUUID();sessionStorage.setItem(SESSION_KEY,id);}return id;}catch{return crypto.randomUUID();}};
