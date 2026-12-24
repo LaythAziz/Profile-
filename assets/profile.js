@@ -165,23 +165,15 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 window.addEventListener('pageshow', () => window.scrollTo({top:0,left:0,behavior:'auto'}));
 
-// Visitor analytics: optional name + anonymous visit/device statistics. Full IP addresses are never read or stored.
+// Anonymous visit/device analytics. No visitor name prompt or personal name is collected.
 (()=>{
- const NAME_KEY='profileAnalyticsName',SESSION_KEY='profileAnalyticsSession',endpoint='https://nbqvdvtaqvfwkcvmhled.supabase.co/functions/v1/track-profile-view';
+ const SESSION_KEY='profileAnalyticsSession',endpoint='https://nbqvdvtaqvfwkcvmhled.supabase.co/functions/v1/track-profile-view';
  const getSession=()=>{try{let id=sessionStorage.getItem(SESSION_KEY);if(!id){id=crypto.randomUUID();sessionStorage.setItem(SESSION_KEY,id);}return id;}catch{return crypto.randomUUID();}};
  let timer=null,hasViewed=false,lastPath=location.pathname;
- const getName=()=>{try{return sessionStorage.getItem(NAME_KEY)||'';}catch{return '';}};
- const send=async eventType=>{try{await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_0CUY19touCOxCcF6hu7sFQ_MIMxNmRn'},keepalive:eventType==='page_view',body:JSON.stringify({eventType,path:location.pathname,sessionId:getSession(),visitorName:getName()})});}catch{/* Analytics never blocks the portfolio. */}};
+ const send=async eventType=>{try{await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_0CUY19touCOxCcF6hu7sFQ_MIMxNmRn'},keepalive:eventType==='page_view',body:JSON.stringify({eventType,path:location.pathname,sessionId:getSession()})});}catch{/* Analytics never blocks the portfolio. */}};
  const start=()=>{if(timer)return;send(hasViewed?'heartbeat':'page_view');hasViewed=true;timer=setInterval(()=>{if(location.pathname!==lastPath){lastPath=location.pathname;send('page_view');}else send('heartbeat');},10000);};
  const stop=()=>{if(timer)clearInterval(timer);timer=null;};
- const panel=document.createElement('aside');panel.className='privacy-consent';panel.setAttribute('aria-label','اسم الزائر');panel.innerHTML='<div class="privacy-copy"><strong>اسمك (اختياري)</strong><p>يمكنك إدخال اسم لعرضه بجانب زيارتك في لوحة الإدارة. نسجل إحصائيات الزيارات ونوع الجهاز والمتصفح دون حفظ عنوان IP.</p><label>اسمك<input class="privacy-name" maxlength="80" autocomplete="name" placeholder="اكتب اسمك (اختياري)"></label></div><div class="privacy-actions"><button type="button" data-continue>موافق وأتابع</button></div>';
- document.body.append(panel);
- const settings=document.createElement('button');settings.type='button';settings.className='privacy-settings';settings.textContent='تعديل الاسم';settings.hidden=true;document.body.append(settings);
- const show=()=>{panel.hidden=false;settings.hidden=true;panel.querySelector('.privacy-name').value=getName();};
- const stored=getName();if(stored){settings.hidden=false;start();}else show();
- const save=()=>{const name=panel.querySelector('.privacy-name').value.trim().slice(0,80);try{sessionStorage.setItem(NAME_KEY,name);}catch{}panel.hidden=true;settings.hidden=false;start();};
- panel.querySelector('[data-continue]').addEventListener('click',save);
- settings.addEventListener('click',show);
+ start();
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
  window.addEventListener('pagehide',stop);
 })();
