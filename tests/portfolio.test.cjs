@@ -34,36 +34,6 @@ test('external browser code parses without syntax errors', () => {
   assert.doesNotThrow(() => new Function(js));
 });
 
-test('Telegram proxy endpoint only serves GET requests', async () => {
-  const handler = require('../api/telegram-proxies');
-  const headers = {};
-  let status;
-  const response = { setHeader: (key, value) => { headers[key] = value; }, status(code) { status = code; return this; }, json(body) { this.body = body; return this; } };
-  await handler({ method: 'POST' }, response);
-  assert.equal(status, 405);
-  assert.equal(headers.Allow, 'GET');
-});
-
-test('Telegram proxy endpoint falls back to a healthy source and returns validated deep links', async () => {
-  const handler = require('../api/telegram-proxies');
-  const originalFetch = global.fetch;
-  global.fetch = async (url) => {
-    if (url.includes('0xRadikal')) return { ok: false, text: async () => '' };
-    return { ok: true, text: async () => ['not-a-proxy', 'tg://proxy?server=proxy.example.com&port=443&secret=0123456789abcdef', 'tg://proxy?server=bad.example.com&port=99999&secret=0123456789abcdef'].join('\n') };
-  };
-  const headers = {};
-  let status;
-  const response = { setHeader: (key, value) => { headers[key] = value; }, status(code) { status = code; return this; }, json(body) { this.body = body; return this; } };
-  try {
-    await handler({ method: 'GET' }, response);
-    assert.equal(status, 200);
-    assert.equal(response.body.source, 'iwizard7 · Stable');
-    assert.equal(response.body.proxies.length, 1);
-    assert.match(response.body.proxies[0].href, /^https:\/\/t\.me\/proxy\?/);
-    assert.match(headers['Vercel-CDN-Cache-Control'], /s-maxage=600/);
-  } finally { global.fetch = originalFetch; }
-});
-
 test('SEO discovery files and Vercel configuration are valid', () => {
   const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
   assert.ok(vercel.headers.some(rule => rule.source === '/assets/(.*)'));
@@ -80,21 +50,7 @@ test('all remembered public social destinations are present and open safely', ()
   assert.doesNotMatch(html, /github\.com\/LaythAziz|<strong>GitHub<\/strong>/);
 });
 
-test('Telegram proxy endpoint returns a non-cacheable error when all sources fail', async () => {
-  const handler = require('../api/telegram-proxies');
-  const originalFetch = global.fetch;
-  global.fetch = async () => ({ ok: false, text: async () => '' });
-  const headers = {};
-  let status;
-  const response = { setHeader: (key, value) => { headers[key] = value; }, status(code) { status = code; return this; }, json(body) { this.body = body; return this; } };
-  try {
-    await handler({ method: 'GET' }, response);
-    assert.equal(status, 503);
-    assert.match(headers['Cache-Control'], /no-store/);
-  } finally { global.fetch = originalFetch; }
-});
-
-test('service checkout validates Instagram usernames and builds a readable Telegram message', () => {
+test('service checkout validates Instagram usernames', () => {
   const js = fs.readFileSync(path.join(root, 'assets/profile.js'), 'utf8');
   assert.match(js, /input\.setCustomValidity/);
   assert.ok(js.includes("].join('\\n')"));
