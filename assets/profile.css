@@ -63,23 +63,6 @@ section.content-section{padding:105px 0;border-top:1px solid var(--line);positio
 @media(max-width:760px){.services-grid,.order-panel{grid-template-columns:1fr}.offer-group-items{grid-template-columns:1fr;padding:0 14px 12px}.offer-group summary{grid-template-columns:58px 1fr auto;gap:9px;padding:15px 13px}.group-title{font-size:13px}.group-count{font-size:9px}.offer-item{font-size:12px}.order-panel{gap:22px}.payment-number strong{font-size:15px}}
 
 
-/* Live Telegram proxy directory */
-.proxy-manager{margin:0 0 34px;padding:clamp(18px,3vw,28px);border:1px solid #51f5dc30;border-radius:20px;background:linear-gradient(145deg,#0d1718,#0a1012);box-shadow:0 18px 55px #0003}
-.proxy-manager-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:18px}
-.proxy-manager h3{margin:7px 0;font-size:clamp(20px,2vw,25px);color:var(--text)}
-.proxy-manager p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
-.proxy-live-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #c5ff4838;background:#c5ff480d;color:var(--lime);border-radius:99px;padding:7px 11px;font-size:10px;white-space:nowrap}
-.proxy-live-pill i{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 10px var(--lime)}
-.proxy-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0}
-.proxy-entry{display:flex;flex-direction:column;gap:12px;min-width:0;padding:15px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff06}
-.proxy-entry strong{display:block;color:#eaf3ef;font:600 12px var(--mono);overflow-wrap:anywhere}
-.proxy-entry small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.proxy-entry a{display:block;text-align:center;text-decoration:none;border:1px solid #51f5dc70;background:#51f5dc12;color:#8bf6e7;border-radius:9px;padding:11px 10px;font-size:11px;font-weight:700}
-.proxy-entry a:hover{background:#51f5dc25}
-.proxy-refresh-btn{margin-top:10px;border:1px solid #51f5dc70;background:#51f5dc12;color:#8bf6e7;border-radius:9px;padding:10px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.proxy-refresh-btn:hover{background:#51f5dc25}
-.proxy-help{margin-top:15px;padding:13px 15px;border-radius:11px;background:#ffffff06;color:#b9c9c2;font-size:11px;line-height:1.9}.proxy-help b{color:#eaf3ef}
-.proxy-disclaimer{margin-top:12px;color:var(--muted);font-size:10px;line-height:1.8}
-@media(max-width:650px){.proxy-list{grid-template-columns:1fr}.proxy-entry{padding:13px}}
 /* PROFILE 2026 — unified visual system */
 :root{--bg:#06090c;--panel:#0c1216;--panel2:#10191d;--text:#f3f8f6;--muted:#9aa9a4;--line:#d8fff014;--lime:#c8ff4d;--cyan:#59e9d8;--blue:#6b9cff;--max:1180px;--ease:cubic-bezier(.2,.75,.25,1)}
 html{scroll-padding-top:108px;scroll-behavior:smooth}
