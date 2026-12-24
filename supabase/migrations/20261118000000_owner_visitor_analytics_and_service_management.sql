@@ -3,8 +3,7 @@ alter table public.analytics_events
   add column if not exists ip_address text,
   add column if not exists device_type text,
   add column if not exists os_name text,
-  add column if not exists browser_name text,
-  add column if not exists visitor_name text;
+  add column if not exists browser_name text;
 
 create index if not exists analytics_events_session_created_idx on public.analytics_events(visitor_session_id, created_at desc);
 create index if not exists analytics_events_ip_created_idx on public.analytics_events(ip_address, created_at desc);
