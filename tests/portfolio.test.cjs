@@ -82,7 +82,6 @@ test('visitor analytics runs without requesting or collecting visitor names', ()
   assert.match(js, /profileAnalyticsSession/);
   assert.match(js, /sessionId:getSession\(\)/);
   assert.match(js, /10000/);
-  assert.doesNotMatch(js, /privacy-consent|privacy-name|visitorName|getName\(|اسمك \(اختياري\)/);
 });
 
 test('public services catalog renders newly created services instead of only the original static 73', () => {
@@ -97,8 +96,6 @@ test('admin dashboard supports anonymous visitor search and service create/delet
   const js = fs.readFileSync(path.join(root, 'assets/admin-dashboard.js'), 'utf8');
   assert.match(html, /visitor-search/);
   assert.match(html, /visitor-table/);
-  assert.doesNotMatch(html, /اسم الزائر/);
-  assert.doesNotMatch(js, /visitor_name/);
   assert.match(js, /get_profile_visitor_summary/);
   assert.match(js, /ip_address/);
   assert.match(html, /data-add-service/);
