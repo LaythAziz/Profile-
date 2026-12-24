@@ -183,7 +183,7 @@ body:before{
 .navlinks a{border-radius:12px;transition:color .22s,background .22s,transform .22s}
 .navlinks a:hover,.navlinks a.active{background:rgba(197,255,72,.095);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .nav-cta{border-radius:13px;background:rgba(197,255,72,.055);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.btn,.proxy-refresh-btn,.proxy-entry a,.privacy-actions button,.privacy-settings{
+.btn,.proxy-refresh-btn,.proxy-entry a,.privacy-settings{
   backdrop-filter:blur(14px) saturate(145%);
   -webkit-backdrop-filter:blur(14px) saturate(145%);
   border-radius:14px;
@@ -244,15 +244,6 @@ body:before{
   backdrop-filter:blur(15px);
   -webkit-backdrop-filter:blur(15px);
 }
-.privacy-consent{
-  background:linear-gradient(135deg,rgba(19,31,35,.91),rgba(7,13,17,.88));
-  border-color:rgba(81,245,220,.28);
-  border-radius:22px;
-  box-shadow:0 24px 75px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.10);
-  backdrop-filter:blur(28px) saturate(160%);
-  -webkit-backdrop-filter:blur(28px) saturate(160%);
-}
-.privacy-name{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.16);border-radius:12px}
 .footer{border-color:rgba(255,255,255,.09)}
 section.content-section{border-color:rgba(255,255,255,.075)}
 :where(.surface,.project,.service-card,.offers-panel,.order-panel,.proxy-shell,.social,.skill,.offer-group,.proxy-entry):focus-within{
@@ -267,7 +258,7 @@ section.content-section{border-color:rgba(255,255,255,.075)}
   .surface,.project,.service-card,.offers-panel,.order-panel,.proxy-shell{backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%)}
 }
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
-  .topbar .nav,.surface,.project,.service-card,.offers-panel,.order-panel,.proxy-shell,.social,.skill,.offer-group,.proxy-entry,.privacy-consent{background:rgba(12,18,21,.96)}
+  .topbar .nav,.surface,.project,.service-card,.offers-panel,.order-panel,.proxy-shell,.social,.skill,.offer-group,.proxy-entry
 }
 
 /* Project showcase refresh — clean icon cards and direct actions */
