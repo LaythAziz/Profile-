@@ -77,13 +77,12 @@ test('admin email validation accepts normal Gmail addresses with whitespace trim
   assert.match(adminJs, /function enteredEmail\(\) \{ return emailInput\.value\.trim\(\)\.toLowerCase\(\); \}/);
 });
 
-test('visitor analytics records an optional name and sends 10-second heartbeats without IP collection', () => {
+test('visitor analytics runs without requesting or collecting visitor names', () => {
   const js = fs.readFileSync(path.join(root, 'assets/profile.js'), 'utf8');
-  assert.match(js, /profileAnalyticsName/);
-  assert.match(js, /visitorName:getName\(\)/);
+  assert.match(js, /profileAnalyticsSession/);
+  assert.match(js, /sessionId:getSession\(\)/);
   assert.match(js, /10000/);
-  assert.match(js, /دون حفظ عنوان IP/);
-  assert.doesNotMatch(js, /profileAnalyticsConsent|data-consent-no|cf-connecting-ip|x-forwarded-for/);
+  assert.doesNotMatch(js, /privacy-consent|privacy-name|visitorName|getName\(|اسمك \(اختياري\)/);
 });
 
 test('public services catalog renders newly created services instead of only the original static 73', () => {
@@ -93,11 +92,13 @@ test('public services catalog renders newly created services instead of only the
   assert.match(js, /offer-count/);
 });
 
-test('admin dashboard supports live visitor search and service create/delete actions', () => {
+test('admin dashboard supports anonymous visitor search and service create/delete actions', () => {
   const html = fs.readFileSync(path.join(root, 'control-center.html'), 'utf8');
   const js = fs.readFileSync(path.join(root, 'assets/admin-dashboard.js'), 'utf8');
   assert.match(html, /visitor-search/);
   assert.match(html, /visitor-table/);
+  assert.doesNotMatch(html, /اسم الزائر/);
+  assert.doesNotMatch(js, /visitor_name/);
   assert.match(js, /get_profile_visitor_summary/);
   assert.match(js, /ip_address/);
   assert.match(html, /data-add-service/);
